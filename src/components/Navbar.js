@@ -1,30 +1,51 @@
-import './Navbar.css';
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
+import { site, photos } from '../content';
+import { pub, ext, visiblePosts } from '../lib';
 
 function Navbar({ theme, toggleTheme }) {
-  const location = useLocation();
-  const isActive = (path) => location.pathname === path;
+  const next = theme === 'dark' ? 'light' : 'dark';
+  const links = [
+    { to: '/', label: 'home', end: true },
+    { to: '/about', label: 'about' },
+    visiblePosts().length > 0 && { to: '/blog', label: 'blog' },
+    { to: '/projects', label: 'projects' },
+    photos.length > 0 && { to: '/photos', label: 'photos' },
+    { to: '/contact', label: 'contact' },
+  ].filter(Boolean);
 
   return (
-    <nav className="site-nav">
-      <div className="nav-inner">
-        <Link to="/" className="site-title">
-          <span className="site-title-prefix">&gt;</span> casper adamus
-        </Link>
-        <div className="nav-right">
-          <div className="nav-links">
-            <Link to="/" className={isActive('/') ? 'active' : ''}>~</Link>
-            <Link to="/about" className={isActive('/about') ? 'active' : ''}>about</Link>
-            <Link to="/projects" className={isActive('/projects') ? 'active' : ''}>projects</Link>
-            <Link to="/contact" className={isActive('/contact') ? 'active' : ''}>contact</Link>
-          </div>
-          <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
-            {theme === 'dark' ? '◑' : '◐'}
-          </button>
-        </div>
-      </div>
-    </nav>
+    <header className="site-header column">
+      <h1 className="site-title">
+        <Link to="/">{site.name}</Link>{' '}
+        {site.tagline && <span className="by">· {site.tagline}</span>}
+      </h1>
+      <nav className="site-nav" aria-label="Main">
+        <ul>
+          {links.map(({ to, label, end }) => (
+            <li key={to}>
+              <NavLink to={to} end={end}
+                className={({ isActive }) => (isActive ? 'active' : undefined)}>
+                {label}
+              </NavLink>
+            </li>
+          ))}
+          {site.resume && (
+            <li><a href={pub(site.resume)} {...ext}>resume</a></li>
+          )}
+          {site.links.map((l) => (
+            <li key={l.url}><a href={l.url} {...ext}>{l.label}</a></li>
+          ))}
+          <li>
+            <button type="button" className="theme-toggle" onClick={toggleTheme}
+              aria-label={`Switch to ${next} theme`}>
+              {next}
+            </button>
+          </li>
+        </ul>
+      </nav>
+      <hr />
+    </header>
   );
 }
 
