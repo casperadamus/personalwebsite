@@ -194,7 +194,8 @@ export const projects = [
 // The photos link appears in the menu once there is at least one photo.
 
 export const photos = [
-  // { file: 'hike.jpg', caption: 'somewhere in the white mountains', date: '2026-10-04' },
+  // TODO: placeholder. Add real photos to public/images/ and list them here.
+  { file: 'me.jpg', caption: 'me, with a good dog', date: '' },
 ];
 
 /* ── blog ──────────────────────────────────────────────────────────── */
@@ -202,20 +203,25 @@ export const photos = [
 // The blog link appears in the menu once there is at least one published post.
 
 export const posts = [
-  // {
-  //   slug: 'my-first-post',
-  //   title: 'My first post',
-  //   date: '2026-12-23',
-  //   summary: 'A one-line description shown in lists.',
-  //   draft: true,                    // ← delete this line to publish
-  //   body: `
-  // First paragraph.
-  //
-  // ## A small heading
-  //
-  // Some **bold** text and a [link](https://github.com/casperadamus).
-  //
-  // ![a caption](photo.jpg)
-  // `,
-  // },
+  {
+    slug: 'example-post',
+    title: 'Example post',
+    date: '2026-12-23',
+    summary: 'A one-line description shown in lists.',
+    draft: true,                    // ← delete this line to publish
+    body: `
+This is an example post. It only appears while you run the site locally,
+because it's marked as a draft. Copy this block to start a real post.
+
+## A small heading
+
+Paragraphs are separated by an empty line. You can use **bold**, *italic*,
+\`inline code\`, and [links](https://github.com/casperadamus).
+
+- lists work
+- like this
+
+![a caption under the image](me.jpg)
+`,
+  },
 ];
